@@ -1,6 +1,7 @@
 {
     "settingsDialogTitle": "Paramètres de l'application",
     "settingsDialogButtonTooltip": "Paramètres de l'application",
+    "accountDialogButtonTooltip": "Compte",
   
     "settingsNewButtonPopover": {
       "primary": "Les paramètres de l'application se trouvent maintenant en bas à droite",
@@ -23,6 +24,7 @@
     "yourCurrentVersion": "Version actuelle :",
     "latestVersion": "Dernière version disponible :",
     "downloadLabel": "Mettre à jour maintenant",
+    "downloadLabel/Linux": "Télécharger mise à jour",
     "cancelDownloadLabel": "Annuler",
     "downloadingUpdate": "Téléchargement de la mise à jour...",
     "updateDownloaded": "Nouvelle mise à jour téléchargée avec succès. Redémarrez l'application pour l'appliquer.",
@@ -30,6 +32,9 @@
     "appUpdatedToastTitle": "Mise à jour vers {{title}}",
     "appUpdatedToastDescriptionPrefix": "Voir les ",
     "AppUpdatedToastDescriptionReleaseNotes": "Notes de mise à jour",
+    "toolUseToastTitle": "Nouveauté (Bêta) : API d'utilisation d'outils et d'appels de fonction",
+    "toolUseToastDescription": "Remplacez l'utilisation d'outils d'OpenAI sans modification de code avec une sélection de modèles Llama 3.1/3.2, Mistral et Qwen.",
+    "toolUseToastButtonText": "Rendez-vous sur la page développeur pour l'essayer",
     "doItLater": "Je le ferai plus tard",
     "failedToUpdate": "Échec de la mise à jour de l'application. Vérifiez votre connexion Internet ou réessayez plus tard.",
     "retryInBackground": "Réessayer en arrière-plan",
@@ -42,7 +47,11 @@
     "preferences": "Préférences",
     "general": "Général",
     "sideButtonLabels": "Afficher les étiquettes des boutons latéraux",
+    "showModelFileNames": "Mes modèles : toujours afficher le nom complet du fichier du modèle",
     "colorThemeLabel": "Thème de couleur",
+    "appNavigationBarPositionLabel": "Position de la barre de navigation",
+    "appNavigationBarPositionTop": "Haut",
+    "appNavigationBarPositionLeft": "Gauche",
     "complexityLevelLabel": "Niveau de complexité de l'interface utilisateur",
     "selectComplexityLevelPlaceholder": "Choisissez un niveau de complexité par défaut",
     "userComplexityLevelLabel": "Utilisateur",
@@ -52,7 +61,17 @@
     "chat/alwaysShowPromptTemplate": "Toujours afficher le modèle d'invite dans la barre latérale",
     "chat/highlightChatMessageOnHover": "Mettre en surbrillance un message au survol",
     "chat/doubleClickMessageToEdit": "Double-cliquez sur un message pour l'éditer",
-  
+
+
+    "chat/aiNaming/label": "Nommage IA du chat",
+    "chat/aiNaming/mode/label": "Noms de conversation générés par l'IA",
+    "chat/aiNaming/mode/value/never": "Jamais",
+    "chat/aiNaming/mode/value/never/subTitle": "Ne pas créer de noms de conversation générés par l'IA",
+    "chat/aiNaming/mode/value/auto": "Auto",
+    "chat/aiNaming/mode/value/auto/subTitle": "Décide de créer des noms en fonction de la vitesse de génération",
+    "chat/aiNaming/mode/value/always": "Toujours",
+    "chat/aiNaming/mode/value/always/subTitle": "Générer des noms de conversation par l'IA, indépendamment de la vitesse de génération",
+    "chat/aiNaming/emoji": "Utiliser des emojis dans les noms de conversation générés par l'IA",
     "chat/keyboardShortcuts/label": "Raccourcis clavier",
     "chat/keyboardShortcuts/verbPrefix": "Utilisez",
     "chat/keyboardShortcuts/regenerate": "pour régénérer le dernier message",
@@ -74,8 +93,9 @@
     "sepiaThemeLabel": "Sépia",
     "unloadPreviousModelLabel": "Décharger le modèle actuel avant d'en charger un nouveau",
     "languageLabel": "Langue",
-    "changeLanguageLabel": "Choisir la langue de l'application (encore en développement)",
     "developerLabel": "Développeur",
+    "localServiceLabel": "Service LLM local (sans interface)",
+    "changeLanguageLabel": "Choisir la langue de l'application (encore en développement)",
     "showExperimentalFeaturesLabel": "Afficher les fonctionnalités expérimentales",
     "appFirstLoadLabel": "Expérience au premier démarrage",
     "showDebugInfoBlocksInChatLabel": "Afficher les blocs d'information de débogage dans le chat",
@@ -92,38 +112,106 @@
     "backendDownloadChannel.value.latest": "Dev",
     "backendDownloadChannel.shortLabel": "Canal de téléchargement",
     "backendDownloadChannel.hint": "Choisissez le canal de téléchargement des packs d'extensions LM Studio. \"{{stableName}}\" est recommandé pour la plupart des utilisateurs.",
-  
+    
     "appUpdateChannel.label": "Canal de mise à jour de LM Studio",
     "appUpdateChannel.value.stable": "Stable",
     "appUpdateChannel.value.beta": "Bêta",
+    "appUpdateChannel.value.alpha": "Alpha",
     "appUpdateChannel.shortLabel": "Canal de mise à jour",
     "appUpdateChannel.hint": "Choisissez le canal de mise à jour de LM Studio. \"{{stableName}}\" est recommandé pour la plupart des utilisateurs.",
-  
+
+    "autoFitMinContextLength.label": "Longueur minimale de contexte pour l'ajustement automatique",
+    "autoFitMinContextLength.description": "L'ajustement automatique (AutoFit) doit fournir au moins ce nombre de tokens de contexte. Les modèles incapables de respecter ce minimum ne pourront pas être chargés.",
+    
     "modelLoadingGuardrails.label": "Sécurités de chargement des modèles",
     "modelLoadingGuardrails.description": "Charger des modèles dépassant les limites du système peut entraîner une instabilité ou des blocages. Ces sécurités empêchent une surcharge accidentelle.",
     "modelLoadingGuardrails.value.off": "Désactivé (Non recommandé)",
-    "modelLoadingGuardrails.value.low": "Relâché",
+    "modelLoadingGuardrails.value.off/subTitle": "Aucune protection contre la surcharge du système",
+    "modelLoadingGuardrails.value.off/detail": "Aucun détail",
+    "modelLoadingGuardrails.value.low": "Assoupli",
+    "modelLoadingGuardrails.value.low/subTitle": "Protections faible contre la surcharge système",
+    "modelLoadingGuardrails.value.low/detail": " Détails modérés",
     "modelLoadingGuardrails.value.medium": "Équilibré",
+    "modelLoadingGuardrails.value.medium/subTitle": "Protections modérées contre la surcharge système",
+    "modelLoadingGuardrails.value.medium/detail": "Balanced detail",
     "modelLoadingGuardrails.value.high": "Strict",
+    "modelLoadingGuardrails.value.high/subTitle": "Protection renforcée contre la surcharge du système",
+    "modelLoadingGuardrails.value.high/detail": "Détails strict",
     "modelLoadingGuardrails.value.custom": "Personnalisé",
+    "modelLoadingGuardrails.value.custom/subTitle": "Définissez une limite pour la taille maximale des modèles pouvant être chargés",
+    "modelLoadingGuardrails.value.custom/detail": "Détails personnalisé",
     "modelLoadingGuardrails.custom.label": "Limite mémoire : ",
     "modelLoadingGuardrails.custom.unitGB": "Go",
+    "modelLoadingGuardrails.custom.description": "Définissez une limite de mémoire personnalisée pour le chargement des modèles. Les modèles ne seront pas chargés s'ils dépassent cette limite",
+    "modelLoadingGuardrails.alwaysAllowLoadAnyway": "(Déconseillé) Toujours autoriser « Charger quand même » sans maintenir Alt/Option",
   
-    "autoStartOnLogin": "Démarrer le service LLM au démarrage",
-    "autoStartOnLogin.description": "Démarrer automatiquement le service LLM lors de la connexion à l'ordinateur",
-  
-    "expandConfigsOnClick": "Développer les configurations au clic plutôt qu'au survol",
-  
-    "migrateChats": {
-      "label": "Migrer les discussions d'avant la version 0.3.0",
-      "action_one": "Migrer 1 discussion",
-      "action_other": "Migrer {{count}} discussions",
-      "inProgress": "Migration des discussions en cours...",
-      "success": "Discussions migrées avec succès !",
-      "success_one": "1 discussion migrée avec succès",
-      "success_other": "{{count}} discussions migrées avec succès",
-      "dismissConfirm": "Ignorer",
-      "dismissConfirmDescription": "Vous pouvez gérer la migration des discussions dans les paramètres"
+    "experimentalLoadPresets": "Activer le support de la configuration de chargement des modèles dans les préréglages",
+  "experimentalLoadPresets.description": "Permet aux préréglages d'inclure des configurations de chargement de modèle. Cette fonctionnalité est expérimentale et nous sommes preneurs de vos retours.",
+
+  "unloadPreviousJITModelOnLoad": "Déchargement automatique des modèles JIT : garantit qu'un seul modèle est chargé via JIT à la fois (décharge le modèle précédent)",
+  "autoDeleteExtensionPacks": "Suppression automatique des packs d'extension de runtime les moins récemment utilisés",
+  "autoUpdateExtensionPacks": "Mise à jour automatique des packs d'extension de runtime sélectionnés",
+  "useHFProxy.label": "Utiliser le proxy Hugging Face de LM Studio",
+  "useHFProxy.hint": "Utiliser le proxy Hugging Face de LM Studio pour rechercher et télécharger des modèles. Cela peut aider les utilisateurs ayant des difficultés à accéder directement à Hugging Face.",
+  "separateReasoningContentInResponses": "Séparer `reasoning_content` et `content` dans les réponses de l'API, le cas échéant",
+  "separateReasoningContentInResponses/hint": "Ce paramètre ne fonctionnera que pour les modèles de « raisonnement » tels que DeepSeek R1, ses variantes distillées et les autres modèles produisant une chaîne de pensée (CoT) dans les balises `<think>` et `</think>`.",
+
+  "promptWhenCommittingUnsavedChangesWithNewFields": "Préréglages : Afficher une boîte de dialogue de confirmation lors de la validation de nouveaux champs dans un préréglage",
+  "promptWhenCommittingUnsavedChangesWithNewFields.description": "Utile pour éviter d'ajouter accidentellement de nouveaux champs aux préréglages",
+
+  "enableLocalService": "Activer le service LLM local",
+  "enableLocalService.subtitle": "Utiliser le serveur LLM de LM Studio sans avoir à garder l'application LM Studio ouverte",
+  "enableLocalService.description": "Une fois activé, le service LLM local de LM Studio sera lancé au démarrage. Fermer LM Studio laissera le service en cours d'exécution dans la zone de notification du système.",
+
+  "expandConfigsOnClick": "Développer les configurations au clic plutôt qu'au survol",
+
+  "migrateChats": {
+    "label": "Migrer les discussions antérieures à la v0.3.0",
+    "hasBetterLabel": "Re-migrer les discussions antérieures à la v0.3.0",
+    "action_one": "Migrer 1 discussion",
+    "action_other": "Migrer {{count}} discussions",
+    "inProgress": "Migration des discussions en cours...",
+    "hint": {
+      "primary": "Nous avons revu la structure de données interne pour les discussions v0.3.0+ afin de prendre en charge des fonctionnalités telles que les messages multi-versions. Pour que les anciennes discussions apparaissent dans l'application, elles doivent être migrées vers le nouveau format.",
+      "details": "Le processus de migration ne supprimera PAS vos anciennes discussions, mais en fera une copie au nouveau format.",
+      "footer": "Vous pouvez toujours accéder à vos anciennes discussions via les anciennes versions de LM Studio. Actuellement, les images ne sont pas migrées automatiquement."
+    },
+    "hasBetterHint": {
+      "primary": "Nous avons amélioré le migrateur de discussions depuis votre dernière migration. Souhaitez-vous le relancer ?",
+      "details": "Le processus de migration créera un nouveau dossier pour contenir les discussions nouvellement migrées. Vos anciennes discussions resteront intactes.",
+      "footer": "Vous pouvez toujours accéder à vos anciennes discussions via les anciennes versions de LM Studio. Actuellement, les images ne sont pas migrées automatiquement."
+    },
+    "success": "Migration des discussions réussie !",
+    "success_one": "Migration d'une discussion réussie !",
+    "success_other": "Migration de {{count}} discussions réussie !",
+    "showInstructionsButton": "Afficher les instructions",
+    "footerCardText": "Les discussions des versions précédentes de LM Studio doivent être migrées pour être utilisables dans cette version.",
+    "hasBetterFooterCardText": "Nous avons amélioré le migrateur de discussions depuis votre dernière migration. Vous pouvez relancer le processus de migration. (Un nouveau dossier sera créé pour contenir les discussions migrées.)",
+    "dismissConfirm": "Ignorer",
+    "dismissConfirmDescription": "Vous pouvez toujours gérer la migration des discussions dans les Paramètres"
+  },
+  "toolConfirmation": {
+    "label": "Confirmation d'appel d'outil",
+    "neverAsk": {
+      "label": "Ne jamais demander de confirmation avant d'exécuter un outil (DÉCONSEILLÉ)",
+      "hint": "Désactive les confirmations avant l'exécution d'un outil. Cela est déconseillé.",
+      "warnTitle": "Êtes-vous sûr ?",
+      "warnDescription": "Désactiver les confirmations d'appel d'outil est dangereux. Si l'un de vos plugins propose un outil capable d'effectuer des actions destructives (comme exécuter une commande, supprimer des fichiers, écraser des fichiers, uploader des fichiers, etc.), le modèle pourra le faire sans aucune confirmation. Vous pouvez toujours désactiver les confirmations pour un outil spécifique ou pour un plugin entier. Activer cette option n'est PAS recommandé. Soyez prudent.",
+      "warnButton": "Je comprends les risques"
     }
-  }
-  
+  },
+
+  "defaultContextLength": {
+    "label": "Longueur de contexte par défaut",
+    "maxTitle": "Maximum du modèle",
+    "customTitle": "Valeur personnalisée",
+    "maxSubtitle": "Utiliser la longueur de contexte maximale supportée par chaque modèle.",
+    "customSubtitle": "Définir la longueur de contexte par défaut pour le chargement des nouveaux modèles. Si la longueur maximale supportée par le modèle est inférieure, c'est cette valeur qui sera utilisée.",
+    "invalidNaNError": "Valeur de longueur de contexte invalide. Utilisation de {{value}}",
+    "invalidRangeError": "Valeur de longueur de contexte invalide. Doit être comprise entre 1 et 2^30. Utilisation de {{value}}",
+    "largeContextWarning": "Plus la longueur de contexte est élevée, plus le modèle consommera de mémoire. Si vous n'êtes pas sûr, ne modifiez pas la valeur par défaut."
+  },
+  "jitTTL": {
+    "subtitle": "Les modèles chargés en JIT seront automatiquement déchargés après une période d'inactivité de la durée spécifiée."
+    }
+  }  
